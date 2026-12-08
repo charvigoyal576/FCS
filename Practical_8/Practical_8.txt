@@ -1,0 +1,32 @@
+PRACTICAL 8
+Title : Version Control and Fundamental Git Operations
+
+AIM
+To understand the basic concepts of version control and to perform the fundamental Git
+operations: repository creation, staging, committing and viewing the commit history.
+
+THEORY
+A version control system records changes to files over time so earlier versions can be recalled,
+changes compared and many people can work on one project. Git is a distributed VCS in which every
+user has a full copy of the repository. A file moves through three areas: working directory
+(edited), staging area (selected for next commit) and repository (committed history).
+
+ git config            sets user name, e-mail and other settings
+ git init              creates a new empty repository (hidden .git folder)
+ git status            state of working directory and staging area
+ git add               adds files to the staging area
+ git commit -m "msg"   records staged changes in the repository
+ git diff              shows changes that are not yet staged
+ git log (--oneline)   shows commit history
+
+1. CONFIGURE AND CREATE: git config --global user.name / user.email / init.defaultBranch main;
+   git init in fcs-repo; readme.txt appears as an untracked file in git status.
+2. STAGE AND COMMIT: git add readme.txt; git status -s shows "A readme.txt"; git commit -m
+   "Add readme file" gives root-commit e4a55c3; git log --oneline shows it.
+3. CHANGES AND HISTORY: readme.txt modified, hello.py created; git diff shows the added line;
+   git add . and second commit (9d0b32d "Update readme and add hello.py"); git log --oneline
+   shows both commits; git log -n 1 shows id, author, date and message.
+
+RESULT
+A Git repository was created, files were staged and committed, and the changes and the commit
+history were viewed.

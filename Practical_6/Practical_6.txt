@@ -1,0 +1,29 @@
+PRACTICAL 6
+Title : Process Creation and Management using fork(), exec() and wait() System Calls
+
+AIM
+To write C programs that create and manage processes using fork(), exec() and wait(), and to
+study the parent-child relationship and the life cycle of a process in Linux.
+
+THEORY
+A process is a program in execution with a unique PID and the id of its parent (PPID).
+ fork()   creates a child process (copy of the parent). Returns 0 to the child, the child's PID
+          to the parent, and -1 on failure.
+ exec()   family (execl, execlp, execv...) replaces the program of the calling process with a
+          new one. The PID remains the same.
+ wait()   makes the parent wait until a child terminates and collects its exit status. Without
+          wait(), a terminated child stays as a zombie.
+Life cycle: New, Ready, Running, Waiting (blocked), Terminated. A process whose parent ends
+first is an orphan and is adopted by init (systemd).
+
+PROGRAMS (in this folder)
+ fork1.c  - parent and child print their PID/PPID. Run twice to show new PIDs each time.
+            Output: Child : PID = 713, Parent PID = 712 / Parent: PID = 712, Child PID = 713
+ wait1.c  - child sleeps 2 s and exits with status 5; parent waits and reads WEXITSTATUS.
+            Output: Parent waiting -> Child finished -> "Parent: child exited with status 5"
+ exec1.c  - child replaces itself with "ls -l fork1.c" using execlp(); statements after execlp
+            are never executed; parent waits then resumes.
+
+RESULT
+Processes were created using fork(), synchronised using wait() and their program was replaced
+using exec(). The parent-child relationship and the life cycle of a process were studied.

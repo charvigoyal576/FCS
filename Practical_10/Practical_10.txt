@@ -1,0 +1,40 @@
+PRACTICAL 10
+Title : Creating and Managing a GitHub Repository and Synchronising Local and Remote Repositories
+
+AIM
+To create and manage a GitHub repository and to synchronise a local repository with a remote
+repository using the basic Git commands.
+
+THEORY
+GitHub is a web-based service that hosts Git repositories and provides collaboration tools. A
+remote repository is a copy of a project stored on a server; the local repository is linked to it
+with a name, usually "origin".
+
+CREATING A REPOSITORY ON GITHUB
+ - Open github.com and sign in (or sign up).
+ - Click + (top right) > New repository.
+ - Enter a name (e.g. fcs-lab), choose Public/Private, tick "Add a README file" if required,
+   click Create repository.
+ - Copy the URL: https://github.com/username/fcs-lab.git
+ - Clone with git clone URL (a Personal Access Token is used in place of a password to push).
+
+COMMANDS
+ git clone URL              local copy of a remote repository
+ git remote add origin URL  links local repo with a remote
+ git remote -v              shows linked remotes
+ git push -u origin main    uploads local commits of main to the remote
+ git pull                   downloads and merges remote changes
+ git branch / git checkout -b   lists branches / creates and switches to a new branch
+ git merge branch           merges the branch into the current one
+
+DEMONSTRATION (a bare repository ~/remote/fcs-lab.git replaces the GitHub server; commands are
+identical with a GitHub URL)
+ 1. Clone, commit README.md ("Initial commit", aba6b10), push main to origin, git remote -v.
+ 2. A second clone (fcs-lab-copy) is modified and pushed; git pull in fcs-lab fast-forwards
+    (aba6b10..0ea0001) and README.md shows the update.
+ 3. Branch feature1 created, feature.txt committed, main checked out, git merge feature1
+    (fast-forward), git push.
+
+RESULT
+A repository was created and managed and the local and remote repositories were synchronised
+using the git clone, push, pull, branch and merge commands.

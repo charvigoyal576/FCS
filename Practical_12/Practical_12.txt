@@ -1,0 +1,34 @@
+PRACTICAL 12
+Title : Creating and Configuring a Cloud-based Virtual Machine and Performing Basic Linux Operations on it
+
+AIM
+To create and configure a cloud-based virtual machine and to perform basic Linux operations on it.
+
+THEORY
+A cloud-based VM is a virtual computer running in a cloud provider's data centre and accessed over
+the Internet (IaaS model). Google Cloud Compute Engine is used.
+
+PROCEDURE
+ - Sign in to console.cloud.google.com and create/select a project.
+ - Navigation menu > Compute Engine > VM instances (enable the API if asked).
+ - Click Create instance and enter the configuration below, then Create.
+ - When the instance shows a green tick and an external IP, click SSH to open the browser terminal.
+ - After the work, stop or delete the instance to avoid charges.
+
+ Setting        Value used
+ Name           fcs-lab-vm
+ Region / Zone  asia-south1 (Mumbai) / asia-south1-a
+ Machine type   e2-micro (2 vCPU shared, 1 GB memory)
+ Boot disk      Ubuntu 24.04 LTS, 10 GB standard persistent disk
+ Firewall       Allow HTTP traffic (optional)
+
+The same VM can be created with the Cloud SDK (see Practical_12.sh).
+
+BASIC LINUX OPERATIONS ON THE VM
+ uname -a and /etc/os-release (system info), df -h / (disk), free -h (memory), nproc (processors);
+ then a folder cloud_demo was created, hello.txt written with echo and displayed with cat.
+ Observed: Ubuntu 24.04.5 LTS, 3.9Gi memory, 1 processor.
+
+RESULT
+A cloud-based virtual machine was created and configured and the basic Linux operations were
+performed on it.

@@ -1,0 +1,34 @@
+PRACTICAL 3
+Title : Basic Commands of Linux OS: Navigation, File Manipulation and Viewing, whereis and whatis
+
+AIM
+To execute the basic Linux commands used for navigation (ls, cd), file manipulation
+(cp, mv, rm) and file viewing (cat, head, tail), and to locate commands using whereis and whatis.
+
+1. NAVIGATION
+ ls        lists files and folders of the current directory
+ ls -l     long listing: permissions, owner, size, date
+ ls -a     lists all files including hidden ones (names starting with a dot)
+ ls -lh    long listing with human-readable sizes
+ cd name   changes directory;  cd ..  moves to the parent;  pwd  prints the working directory
+ Example: folder LabClass created with mkdir; notes.txt, data.csv and folder Docs created inside it.
+
+2. FILE MANIPULATION AND VIEWING
+ cat file          displays file content
+ cp src dest       copies a file (-r for directories)
+ mv src dest       moves or renames
+ rm file           removes (-i confirm, -r directories)
+ less file         shows a long file page by page (q to quit)
+ >  writes command output to a file (overwrite), >> appends.
+ Example: notes.txt created with echo, copied as backup.txt, copy moved into Docs, notes.txt
+ renamed linux.txt, data.csv removed.
+
+3. VIEWING PARTS OF A FILE, whereis AND whatis
+ head -n 3 first three lines; tail -n 3 last three lines; wc -l counts lines.
+ whereis locates binary, source and manual page of a command (whereis ls -> /usr/bin/ls).
+ which shows the executable that will run; type -a shows all definitions of a command name.
+ whatis gives a one-line description from the manual page (whatis ls).
+
+RESULT
+The navigation, file manipulation and file viewing commands of Linux were executed
+successfully along with the commands used to locate a command.

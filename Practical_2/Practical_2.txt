@@ -1,0 +1,42 @@
+PRACTICAL 2
+Title : Execution of Program, Time Stamping and Automating the Execution using Makefile
+
+AIM
+To compile and execute a C program using GCC, to study the timestamps of a file and to
+automate the compilation using a Makefile.
+
+1. EXECUTION OF PROGRAM
+ Create File1.c (touch File1.c, edit with nano/vi) - see Practical_2.c.
+   gcc File1.c            -> creates default executable a.out
+   ./a.out                -> runs it
+   gcc File1.c -o hello   -> executable with a user-defined name; run with ./hello
+ Output: Hello Everyone, This is Fundamentals of Computer Science Practical
+
+ The four stages of GCC compilation:
+   Pre-processing  gcc -E File1.c   source after macro and header expansion
+   Compilation     gcc -S File1.c   assembly code (File1.s)
+   Assembly        gcc -c File1.c   object file (File1.o)
+   Linking         gcc File1.c      executable (a.out)
+
+2. TIME STAMPING
+ Linux keeps three timestamps for every file:
+   Access (atime) - last time the file was read
+   Modify (mtime) - last time the contents were modified
+   Change (ctime) - last time the metadata (permissions, ownership) changed
+ stat File2.txt shows all of them. touch -a -t 202401151030.15 File2.txt sets the access time
+ (15-01-2024 10:30:15); touch -m -t 202402201845.10 File2.txt sets the modify time
+ (20-02-2024 18:45:10). -t format is [[CC]YY]MMDDhhmm[.ss]. The change time shows the current
+ time because the metadata was altered by the command.
+
+3. AUTOMATING WITH MAKEFILE
+ make reads a file named Makefile with rules "target: dependencies" followed by a command
+ (the command line must start with a TAB). Only files changed since the last build are
+ recompiled. Project files are in the folder makefile_project (main.c, greet.c, greet.h, Makefile).
+   make        -> builds executable app
+   make        -> "make: 'app' is up to date."
+   touch greet.c ; make -> recompiles only greet.c and links again
+   make clean  -> removes object files and the executable
+
+RESULT
+A C program was compiled and executed using GCC, the three timestamps of a file were studied
+and changed, and the build process was automated using a Makefile.

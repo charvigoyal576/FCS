@@ -1,0 +1,30 @@
+PRACTICAL 9
+Title : Basic Linux Command-line Operations for File Management, Directory Navigation,
+        File Viewing and Command Help
+
+AIM
+To learn and execute the basic command-line operations for file management, directory
+navigation, file viewing and for obtaining help about a command through the terminal.
+
+1. FILE MANAGEMENT AND VIEWING
+ Folder Project created; report.txt and notes.txt created with touch; text written to
+ report.txt with echo and redirection; report.txt copied (cp) to report_copy.txt; notes.txt
+ renamed ideas.txt (mv); the copy displayed with cat and removed with rm.
+
+2. OBTAINING HELP
+ command --help   short usage message (ls --help)
+ man command      complete manual page (man ls, q to quit)
+ help             help for shell built-ins (help pwd)
+ type             tells whether a command is a built-in, alias or file (type cd -> shell builtin)
+ whatis           one-line description
+
+3. OTHER USEFUL OPERATIONS
+ file name        type of a file (report.txt: ASCII text)
+ du -sh dir       disk space used by a directory
+ find . -name '*.txt'   searches files by name
+ grep -n text file      searches for text and prints line numbers
+ chmod 600 file         only the owner can read and write (-rw-------)
+
+RESULT
+The command-line operations for file management, directory navigation, file viewing and
+getting help were executed successfully.

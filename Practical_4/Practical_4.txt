@@ -1,0 +1,31 @@
+PRACTICAL 4
+Title : Directory-oriented Commands: cd, pwd, mkdir, rmdir and their Options
+
+AIM
+To execute the directory-oriented commands cd, pwd, mkdir and rmdir with their options.
+
+COMMANDS
+ pwd                   prints the full path of the present working directory
+ mkdir name            creates a new directory
+ mkdir -v n1 n2        creates several directories, printing a message for each
+ mkdir -p a/b/c        creates parent directories also, if they do not exist
+ cd name               moves into the directory
+ cd ..                 moves to the parent directory
+ cd -                  returns to the previous directory
+ cd ~  or  cd          moves to the home directory
+ rmdir name            removes an empty directory
+ rmdir -p -v a/b       removes the directory and its empty parents, printing each step
+ ls -R                 lists directories recursively
+ rm -r dir             removes a directory that is not empty
+
+1. CREATING AND NAVIGATING
+ Parent, Child1, Child2 and nested Parent/Sub1/Sub2 (using -p) were created; ls -R Parent shows
+ the tree; cd and pwd moved through /home/charvi/Parent/Sub1/Sub2 and back to the home folder.
+
+2. REMOVING DIRECTORIES
+ Demo/A/B was created and cd - returned to the previous directory. rmdir A fails (not empty),
+ rmdir -v A/B removes B, rmdir -p -v A removes A, and finally rmdir Demo removes the empty Demo.
+
+RESULT
+The directory-oriented commands were executed with their options and the directory structure
+was created, navigated and removed.

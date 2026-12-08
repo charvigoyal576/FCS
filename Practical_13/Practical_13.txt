@@ -1,0 +1,34 @@
+PRACTICAL 13
+Title : Virtualization: Creating and Using a Virtual Machine in a Virtualization Environment
+
+AIM
+To understand virtualization by creating and using a virtual machine in a virtualization environment.
+
+THEORY
+Virtualization creates a virtual version of a computer resource using software. A layer called the
+hypervisor divides the hardware of one physical computer (host) among several isolated virtual
+machines (guests), each running its own OS.
+
+ Type-1 (bare-metal)  runs directly on the hardware        VMware ESXi, Hyper-V, KVM, Xen
+ Type-2 (hosted)      runs on a host operating system      Oracle VirtualBox, VMware Workstation
+ (Architecture: Apps > Guest OS > Hypervisor > [Host OS for Type-2] > Physical hardware)
+
+Benefits: better hardware utilisation, isolation, lower cost, easy backup using snapshots, quick
+creation of test environments.
+
+PROCEDURE USING ORACLE VIRTUALBOX
+ - Install VirtualBox on the Windows computer and download the Ubuntu Desktop ISO.
+ - Click New; name it (e.g. Ubuntu-VM), select the ISO, type Linux (Ubuntu 64-bit).
+ - Allot 2048 MB memory, 2 processors, 25 GB virtual hard disk (VDI, dynamically allocated).
+ - Click Start; complete installation (language, keyboard, disk, user account).
+ - After restart, log in, open the terminal and run Linux commands. Close with Save the machine
+   state or Power off.
+
+CHECKING THE VIRTUALIZED ENVIRONMENT
+ lscpu shows Hypervisor vendor: KVM and Virtualization type: full, proving the OS runs inside a
+ VM (Architecture x86_64, Intel Xeon @ 2.10GHz). free and df show the memory (3.9Gi) and disk
+ (252G, 40% used) allotted to the machine.
+
+RESULT
+The concept of virtualization and the types of hypervisors were studied, a virtual machine was
+created in a virtualization environment and the virtualized environment was examined.

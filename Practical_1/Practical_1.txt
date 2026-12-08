@@ -1,0 +1,40 @@
+PRACTICAL 1
+Title : Installation, Configuration & Customisation of Linux; Introduction to GCC
+Course: Fundamentals of Computer Science (26CSE0107)
+
+AIM
+To install and configure the Ubuntu Linux operating system, to customise the working
+environment, and to install and verify the GNU Compiler Collection (GCC).
+
+THEORY
+Linux can be installed as the only OS, as a dual-boot system, inside a virtual machine, or
+on Windows through the Windows Subsystem for Linux (WSL). Here Ubuntu is installed on a
+Windows computer using WSL and used from Windows Terminal.
+
+1. INSTALLATION OF LINUX (UBUNTU)
+ Step 1: Open PowerShell as Administrator and run:  wsl --install -d Ubuntu
+ Step 2: Restart the computer. Ubuntu opens and asks for a UNIX username and password.
+ Step 3: Update the package list:  sudo apt update ; sudo apt upgrade -y
+ Step 4: Verify with:  cat /etc/os-release | head -4
+ Observed: Ubuntu 24.04.5 LTS (Noble Numbat), architecture x86_64.
+
+2. INSTALLATION OF GCC
+ GCC is present on many distributions; check with  gcc --version  (commands are case-sensitive).
+ Step 1: sudo apt update
+ Step 2: sudo apt install build-essential   (contains gcc, g++, make and libraries)
+ Step 3: gcc --version  (option -v gives detailed information)
+ Observed: gcc 13.3.0 at /usr/bin/gcc, GNU Make 4.3, git 2.43.0.
+
+3. CONFIGURATION AND CUSTOMISATION (~/.bashrc is executed for every new terminal)
+ Customisation      Command / File                 Purpose
+ Alias              alias ll='ls -alF'             short command ll for a long listing
+ Default editor     export EDITOR=nano             sets nano as default editor
+ Time zone          TZ=Asia/Kolkata date           shows time in the Indian time zone
+ Permanent settings ~/.bashrc                      stores aliases/variables for each session
+ New user           sudo adduser username          creates a new user account
+ The alias and variable were appended with echo and >>, checked with tail -n 2 ~/.bashrc;
+ 'll' then gave a long listing and $EDITOR printed "nano".
+
+RESULT
+Ubuntu Linux was installed and configured, GCC was installed and verified, and the
+environment was customised using aliases and environment variables.

@@ -1,0 +1,31 @@
+PRACTICAL 7
+Title : Linux Memory Management Commands and Memory Allocation System Calls (malloc, sbrk)
+
+AIM
+To use the Linux memory commands free and vmstat and the allocation functions malloc() and
+sbrk(), and to analyse how memory is allocated and used by running processes.
+
+1. free
+ Shows total, used, free, shared, buffer/cache and available memory. Options: -h (human
+ readable), -m (megabytes), -t (total line). /proc/meminfo holds the detailed information
+ (MemTotal 4087608 kB, MemFree, MemAvailable, SwapTotal 0 kB in the observed output).
+
+2. vmstat  (vmstat 1 4 prints four reports at 1 second interval)
+ procs   r, b            runnable processes / processes in uninterruptible sleep
+ memory  swpd,free,buff,cache   swap used, free, buffer and cache memory (KB)
+ swap    si, so          memory swapped in from / out to disk
+ io      bi, bo          blocks received from / sent to a block device
+ system  in, cs          interrupts and context switches per second
+ cpu     us,sy,id,wa,st  % user, kernel, idle, I/O wait, stolen
+
+3. malloc() and sbrk()
+ malloc() allocates a block from the heap, free() releases it. The heap grows upward and its
+ end is the program break. sbrk(n) increases the break by n bytes and returns the previous
+ break; sbrk(0) returns the current break. Large malloc requests are served via mmap().
+ mem1.c   - allocates 5 ints with malloc, stores 10..50 and prints their addresses.
+            The integers are at consecutive addresses 4 bytes apart (0x...32b0, b4, b8, bc, c0).
+ sbrk1.c  - increases the break by 4096 bytes; output shows "Increase : 4096 bytes".
+
+RESULT
+The memory management commands free and vmstat were executed and the allocation of memory
+using malloc() and sbrk() was analysed.

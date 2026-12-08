@@ -1,0 +1,50 @@
+PRACTICAL 11
+Title : Basic Concepts of Cloud Computing: Service Models (IaaS, PaaS, SaaS) and Deployment Models
+
+AIM
+To understand the basic concepts of cloud computing, including the service models (IaaS, PaaS,
+SaaS) and the deployment models, through hands-on activities.
+
+1. CLOUD COMPUTING
+Delivery of computing services (servers, storage, databases, networking, software) over the
+Internet on a pay-as-you-use basis. Five essential characteristics:
+ - On-demand self-service   - Broad network access   - Resource pooling
+ - Rapid elasticity         - Measured service
+
+2. SERVICE MODELS
+ IaaS  virtual machines, storage, networks; user manages OS and applications.
+       e.g. Amazon EC2, Google Compute Engine, Azure Virtual Machines
+ PaaS  platform to develop, test and deploy apps without managing servers/OS.
+       e.g. Google App Engine, AWS Elastic Beanstalk, Heroku
+ SaaS  ready-to-use software through a browser; provider manages everything.
+       e.g. Gmail, Google Docs, Microsoft 365, Dropbox, Salesforce
+
+ Responsibility (U = user, P = provider)
+ Layer             On-premises  IaaS  PaaS  SaaS
+ Applications           U        U     U     P
+ Data                   U        U     U     P
+ Runtime                U        U     P     P
+ Middleware             U        U     P     P
+ Operating system       U        U     P     P
+ Virtualisation         U        P     P     P
+ Servers                U        P     P     P
+ Storage                U        P     P     P
+ Networking             U        P     P     P
+
+3. DEPLOYMENT MODELS
+ Public cloud     owned by a provider, shared by many users (AWS, Azure, Google Cloud)
+ Private cloud    used by a single organisation (internal data centre of a bank)
+ Hybrid cloud     private + public cloud connected (sensitive data private, web servers public)
+ Community cloud  shared by organisations with common requirements (government departments)
+
+4. HANDS-ON ACTIVITY - classification
+ 1 Gmail                      SaaS  used via browser; provider manages the application
+ 2 Google Docs                SaaS  complete application accessed over the Internet
+ 3 Amazon EC2 / Azure VM      IaaS  user controls the OS of a virtual machine
+ 4 Google App Engine          PaaS  only application code is deployed by the user
+ 5 Dropbox                    SaaS  ready-to-use online storage application
+ 6 Heroku                     PaaS  runs applications without server management
+
+RESULT
+The concepts of cloud computing, the service models and the deployment models were studied and
+applied through the classification activity.

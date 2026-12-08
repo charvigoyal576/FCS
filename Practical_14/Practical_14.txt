@@ -1,0 +1,35 @@
+PRACTICAL 14
+Title : System Performance Monitoring using top, htop, vmstat, iostat and free
+
+AIM
+To analyse the performance of a system by monitoring CPU utilisation, memory usage, disk
+activity and running processes using top, htop, vmstat, iostat and free.
+
+ top     live view of processes, CPU and memory usage          (procps, installed)
+ htop    interactive coloured process viewer                    sudo apt install htop
+ vmstat  processes, memory, swap, I/O and CPU statistics        (procps, installed)
+ iostat  CPU statistics and disk input/output activity          sudo apt install sysstat
+ free    used and free physical memory and swap                 (procps, installed)
+
+1. top
+ First lines: time, uptime, load average. Tasks line: running/sleeping/stopped/zombie counts.
+ %Cpu(s): us, sy, ni, id, wa. Memory lines: physical memory and swap. Per process: PID, USER,
+ PR, NI, VIRT, RES, S (state), %CPU, %MEM. Option -b = batch mode (output can be saved);
+ interactive keys: q quits, M sorts by memory.
+ Observed (top -b -n 1): 57 tasks, 90.9% idle, 3991.8 MiB total memory, 3714.3 MiB available.
+
+2. vmstat and free
+ vmstat 1 5 gives five reports 1 second apart (first = average since boot). vmstat -d shows disk
+ statistics (reads, writes, time) similar to iostat. free -h shows memory usage
+ (3.9Gi total, 277Mi used, 3.5Gi free).
+
+3. MONITORING A RUNNING PROCESS
+ yes > /dev/null & starts a CPU-intensive background process. ps --sort=-pcpu lists processes by
+ CPU usage (yes ~98.6%), top shows yes using about 100% CPU, then kill %1 stops it and
+ ps --sort=-pmem lists by memory.
+ htop shows the same as top with coloured bar graphs; iostat -x 1 shows extended disk statistics
+ such as %util and await every second.
+
+RESULT
+The performance of the system was analysed by monitoring CPU utilisation, memory usage, disk
+activity and running processes using the Linux monitoring commands.
